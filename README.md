@@ -1,5 +1,7 @@
 # Lyre
 
+[![CI](https://github.com/amarahatta/lyre/actions/workflows/ci.yml/badge.svg)](https://github.com/amarahatta/lyre/actions/workflows/ci.yml)
+
 A research assistant and reproducible RAG evaluation suite for **LLM hallucination detection and mitigation**, grounded in 45 arXiv papers.
 
 [Results](results/gemini-gemma/summary.md) · [Figures](results/gemini-gemma/figures/) · [Commands](Makefile) · [Paper Manifest](data/papers_manifest.csv)
