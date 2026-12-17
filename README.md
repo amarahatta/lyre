@@ -73,7 +73,7 @@ make cli-help         # List all CLI subcommands (or ARGS="ask --help")
 
 ## Architecture
 
-![Lyre pipeline: building the paper indexes, retrieving passages, generating an answer, and checking citations](assets/pipeline_flow.md)
+![Lyre pipeline: building the paper indexes, retrieving passages, generating an answer, and checking citations](assets/pipeline_flow.png)
 
 - **Corpus & Ingestion:** 45 arXiv papers ([manifest](data/papers_manifest.csv)), extracted with PyMuPDF and split into 300-word chunks (50-word overlap).
 - **Hybrid Retrieval:** Local `BAAI/bge-small-en-v1.5` dense embeddings in Chroma combined with BM25 via reciprocal rank fusion (CPU-only).
@@ -83,7 +83,7 @@ make cli-help         # List all CLI subcommands (or ARGS="ask --help")
 <details>
 <summary>Full system architecture diagram</summary>
 
-![Lyre system architecture connecting the interface, paper ingestion, retrieval, generation, and evaluation components](assets/system_architecture.md)
+![Lyre system architecture connecting the interface, paper ingestion, retrieval, generation, and evaluation components](assets/system_architecture.png)
 
 </details>
 
