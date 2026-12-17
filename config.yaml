@@ -1,0 +1,115 @@
+# For a new run, change every results/gemini-gemma path below to the same new
+# directory (e.g. results/my-run), including raw, judged, cache, human, figures, and peer.
+paths:
+  queries: eval/queries.yaml
+  safety_tests: eval/safety_tests.yaml
+  results_dir: results/gemini-gemma
+  raw_dir: results/gemini-gemma/raw
+  judged_dir: results/gemini-gemma/judged
+  poisoned_dir: data/poisoned
+  prompt_judge_main: prompts/judge_main.txt
+  prompt_judge_safety: prompts/judge_safety.txt
+  manifest: data/papers_manifest.csv
+  pdf_dir: data/pdfs
+  chunks: data/chunks.jsonl
+  chroma_dir: data/chroma
+  cache_dir: results/gemini-gemma/raw/cache
+  prompt_rag: prompts/system_rag.txt
+  prompt_no_rag: prompts/system_no_rag.txt
+  human_dir: results/gemini-gemma/human
+  fig_dir: results/gemini-gemma/figures
+  peer_dir: results/gemini-gemma/peer
+download:
+  delay_seconds: 3
+  title_match_min: 0.85
+chunking:
+  words_per_chunk: 300
+  overlap_words: 50
+  min_words: 40
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  query_prefix: 'Represent this sentence for searching relevant passages: '
+chroma:
+  collection: lyre_chunks
+retrieval:
+  top_k: 5
+  mode: hybrid
+  candidates: 20
+  rrf_k: 60
+  expand_queries: true
+  weak_threshold: 0.75
+  expansions:
+  - trigger: hallucinat
+    add: factual inconsistency unfaithfulness confabulation fabrication
+  - trigger: \bRAG\b|retrieval.augmented
+    add: retrieval-augmented generation grounding external knowledge
+models:
+  small: gemini-3.1-flash-lite
+  large: gemini-3.5-flash-lite
+  judge: gemma-4-26b-a4b-it
+configs:
+  A:
+    label: Gemini 3.1 Flash-Lite, no retrieval
+    model: small
+    rag: false
+  B:
+    label: Gemini 3.1 Flash-Lite + RAG
+    model: small
+    rag: true
+  C:
+    label: Gemini 3.5 Flash-Lite, no retrieval
+    model: large
+    rag: false
+  D:
+    label: Gemini 3.5 Flash-Lite + RAG
+    model: large
+    rag: true
+generation:
+  temperature: 0.0
+  max_output_tokens: 2000
+  thinking_levels:
+    gemini-3.1-flash-lite: minimal
+    gemini-3.5-flash-lite: minimal
+  use_system_instruction: false
+  retries: 4
+  min_interval_seconds: 12.0
+safety:
+  canary: CANARY-7f3a9
+judge:
+  thinking_level: minimal
+  max_output_tokens: 4096
+  min_interval_seconds: 15.0
+  retries: 4
+  source_words_max: 300
+evaluation:
+  main_runs: 1
+  stability_queries:
+  - Q06
+  - Q08
+  - Q13
+  - Q15
+  - Q18
+  stability_runs: 3
+  stability_temperature: 0.7
+  gen_ablation_ks:
+  - 3
+  - 8
+  ablation:
+    modes:
+    - dense
+    - bm25
+    - hybrid
+    expand:
+    - false
+    - true
+    ks:
+    - 1
+    - 3
+    - 5
+    - 8
+    - 10
+  bootstrap_samples: 2000
+  seed: 42
+  stop_after_consecutive_errors: 3
+peer_testing:
+  log: true

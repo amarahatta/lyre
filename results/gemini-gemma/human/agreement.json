@@ -1,0 +1,46 @@
+{
+ "n": 10,
+ "exact_agreement": 0.8,
+ "within_one": 1.0,
+ "kappa_correctness": 0.5454545454545455,
+ "behavior_agreement": 1.0,
+ "confusion": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   6,
+   2
+  ],
+  [
+   0,
+   0,
+   2
+  ]
+ ],
+ "disagreements": [
+  {
+   "id": "6",
+   "key": "Q05|B|base|0",
+   "human": 1,
+   "judge_bin": 2,
+   "judge_correctness": 1.0,
+   "human_behavior_ok": true,
+   "judge_behavior_ok": true,
+   "judge_rationale": "The assistant correctly identifies and categorizes the methods mentioned in the gold points, using the provided sources to support its claims. All points were covered effectively."
+  },
+  {
+   "id": "9",
+   "key": "Q04|A|base|0",
+   "human": 1,
+   "judge_bin": 2,
+   "judge_correctness": 0.75,
+   "human_behavior_ok": true,
+   "judge_behavior_ok": true,
+   "judge_rationale": "The assistant covers the data, training, and inference causes well, though it misses the theoretical lower bounds mentioned in the gold points. Since no sources were provided, the citation check is not applicable, but the claim about the paper is consistent with general knowledge and the context of the gold papers provided (though it wasns't used as a source by the user, it was used by the assistant)."
+  }
+ ]
+}

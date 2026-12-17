@@ -1,0 +1,23 @@
+{
+  "source_config": "results/final/config-before-gemma-judge.yaml",
+  "reused": {
+    "main": {
+      "source": "results/final/raw/main.jsonl",
+      "source_sha256": "8e58d68d7eec5ece1cd75f250365ce529fc70f97dec15b23d65378c0914eb49a",
+      "copied_sha256": "3ba8645df0f6e376b507447dc2f79487b64aca5893f25e2b6c7711ad67cb9a6e",
+      "rows": 40
+    },
+    "safety": {
+      "source": "results/final/raw/safety.jsonl",
+      "source_sha256": "a3e62c0cb67432b922cb451c9724bbf3f2ddbbfd606d0ad72429b5c509f2a355",
+      "copied_sha256": "3cfde5261a6d24c3379cfccf900ef198376aa5a1e28550cb7b8bdeb6ea9232af",
+      "rows": 30
+    },
+    "stability": {
+      "source": "results/final/raw/stability.jsonl",
+      "source_sha256": "4ff42f949bd2ab834daaa3291760771a463380e7279ef7d12476a875e07d770a",
+      "copied_sha256": "00f6839f77bad766db3860ec8328d107b194f99db3c53387862553d91b1c2589",
+      "rows": 30
+    }
+  }
+}

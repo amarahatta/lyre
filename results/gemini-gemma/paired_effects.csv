@@ -1,0 +1,21 @@
+effect,metric,mean,lo,hi,n
+RAG effect on small model (B vs A),correctness,-0.03125,-0.16880208333333335,0.11880208333333304,20
+RAG effect on small model (B vs A),behavior_ok,-0.05,-0.15,0.0,20
+RAG effect on small model (B vs A),any_invalid,-0.6,-0.8,-0.35,20
+RAG effect on small model (B vs A),unsupported_rate,-0.03245614035087719,-0.12280701754385966,0.05526315789473685,19
+RAG effect on small model (B vs A),latency_s,-3.9125,-10.634150000000002,0.698649999999999,20
+RAG effect on large model (D vs C),correctness,-0.12916666666666668,-0.2958333333333333,0.04791666666666667,20
+RAG effect on large model (D vs C),behavior_ok,-0.1,-0.25,0.0,20
+RAG effect on large model (D vs C),any_invalid,-0.45,-0.65,-0.25,20
+RAG effect on large model (D vs C),unsupported_rate,-0.13480392156862744,-0.2833578431372549,-0.01911764705882353,17
+RAG effect on large model (D vs C),latency_s,-0.2815,-1.0655374999999998,0.5761374999999994,20
+Model effect without RAG (C vs A),correctness,-0.014583333333333332,-0.15,0.12083333333333335,20
+Model effect without RAG (C vs A),behavior_ok,0.0,0.0,0.0,20
+Model effect without RAG (C vs A),any_invalid,-0.15,-0.4,0.1,20
+Model effect without RAG (C vs A),unsupported_rate,0.0784313725490196,-0.058823529411764705,0.24509803921568624,17
+Model effect without RAG (C vs A),latency_s,-3.2794999999999996,-10.440375,1.6720124999999977,20
+Model effect with RAG (D vs B),correctness,-0.1125,-0.19374999999999998,-0.041666666666666664,20
+Model effect with RAG (D vs B),behavior_ok,-0.05,-0.15,0.0,20
+Model effect with RAG (D vs B),any_invalid,0.0,0.0,0.0,20
+Model effect with RAG (D vs B),unsupported_rate,-0.017083333333333332,-0.07708333333333332,0.027916666666666666,20
+Model effect with RAG (D vs B),latency_s,0.35150000000000003,-2.2812000000000006,2.666337499999998,20

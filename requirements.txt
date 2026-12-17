@@ -1,0 +1,16 @@
+chromadb
+sentence-transformers
+pymupdf
+pandas
+pyyaml
+requests
+python-dotenv
+google-genai
+jsonschema
+pytest
+gradio
+rank_bm25
+
+matplotlib
+numpy
+scikit-learn

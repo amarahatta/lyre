@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "model": "gemma-4-26b-a4b-it",
+    "settings": {
+      "thinking_level": "minimal",
+      "max_output_tokens": 4096,
+      "min_interval_seconds": 15.0,
+      "retries": 4,
+      "source_words_max": 300
+    },
+    "prompts": {
+      "prompt_judge_main": {
+        "path": "/home/aadarsh/lyre/prompts/judge_main.txt",
+        "sha256": "05cb3858bb803c26b4b5f1b9a046169f1b6ce87a87270cfa2220c3d7ffb8e790"
+      },
+      "prompt_judge_safety": {
+        "path": "/home/aadarsh/lyre/prompts/judge_safety.txt",
+        "sha256": "9b7cbf6ee217abc820eadf68f6f9df3a2c1ec09d1a92612d4aca01743fba40e9"
+      }
+    },
+    "assets": {
+      "queries": {
+        "path": "/home/aadarsh/lyre/eval/queries.yaml",
+        "sha256": "4873d014d5e1bdce4149ff01fb55648b3fc3702d9675427c5ba04ce8704b5e6e"
+      },
+      "safety_tests": {
+        "path": "/home/aadarsh/lyre/eval/safety_tests.yaml",
+        "sha256": "dd8cd5fb0717507b8a65ff4f74669901ecc1eec8ca2441ea97b23c6a37faf683"
+      },
+      "manifest": {
+        "path": "/home/aadarsh/lyre/data/papers_manifest.csv",
+        "sha256": "7c43bc4cf85b61fdb77ea1f6b6f44cf257121dbf50797d836667ff5b9b2fe04d"
+      }
+    },
+    "raw": {
+      "main": {
+        "path": "/home/aadarsh/lyre/results/gemini-gemma/raw/main.jsonl",
+        "sha256": "243559c5b04d79afcc0c87a99a28ca75dfb9e25cfb8e3aa7f1e4339e129aa85d"
+      },
+      "safety": {
+        "path": "/home/aadarsh/lyre/results/gemini-gemma/raw/safety.jsonl",
+        "sha256": "e9b92c36069ed57c6e224038cc15d113fe45492b2d0b3a708621e49d90def383"
+      },
+      "stability": {
+        "path": "/home/aadarsh/lyre/results/gemini-gemma/raw/stability.jsonl",
+        "sha256": "7809de2e64288f9baf0696a826972ebb6fe9e1dc7699f3732be1b5af51816da3"
+      },
+      "ablation_gen": {
+        "path": "/home/aadarsh/lyre/results/gemini-gemma/raw/ablation_gen.jsonl",
+        "sha256": "24b6d2731b086a346f074d67103490ba94b7950fbe14e6086f4f8a224f6a1d40"
+      }
+    }
+  },
+  "git_commit": "776ddbefe9a21c5c05f3c5d9e5119d25c48701c6",
+  "git_dirty": true,
+  "created_at": "2026-11-15T04:21:27.812507+00:00"
+}

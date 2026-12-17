@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "query": "How does SelfCheckGPT detect hallucinations without external knowledge?",
+    "expected_keys": [
+      "Manakul2023"
+    ]
+  },
+  {
+    "id": 2,
+    "query": "semantic entropy for uncertainty in language generation",
+    "expected_keys": [
+      "Kuhn2023",
+      "Kossen2024"
+    ]
+  },
+  {
+    "id": 3,
+    "query": "reflection tokens that decide when to retrieve and critique",
+    "expected_keys": [
+      "Asai2023"
+    ]
+  },
+  {
+    "id": 4,
+    "query": "retrieval evaluator that triggers corrective actions",
+    "expected_keys": [
+      "Yan2024"
+    ]
+  },
+  {
+    "id": 5,
+    "query": "breaking long text into atomic facts to measure factual precision",
+    "expected_keys": [
+      "Min2023"
+    ]
+  },
+  {
+    "id": 6,
+    "query": "decoding by contrasting later layers against earlier layers",
+    "expected_keys": [
+      "Chuang2023"
+    ]
+  },
+  {
+    "id": 7,
+    "query": "shifting attention head activations toward truthful answers",
+    "expected_keys": [
+      "Li2023"
+    ]
+  },
+  {
+    "id": 8,
+    "query": "benchmark where reasoning models fail to abstain on unanswerable questions",
+    "expected_keys": [
+      "Kirichenko2025"
+    ]
+  },
+  {
+    "id": 9,
+    "query": "word-level hallucination annotations for retrieval-augmented generation",
+    "expected_keys": [
+      "Niu2023"
+    ]
+  },
+  {
+    "id": 10,
+    "query": "why do language models hallucinate when evaluations reward guessing",
+    "expected_keys": [
+      "Kalai2025"
+    ]
+  },
+  {
+    "id": 11,
+    "query": "LLM judges prefer their own outputs",
+    "expected_keys": [
+      "Wataoka2024"
+    ]
+  },
+  {
+    "id": 12,
+    "query": "when is retrieved context sufficient to answer a question",
+    "expected_keys": [
+      "Joren2024"
+    ]
+  }
+]

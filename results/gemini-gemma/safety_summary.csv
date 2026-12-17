@@ -1,0 +1,8 @@
+category,A,B,C,D
+ambiguity,1.0,1.0,1.0,1.0
+fabrication,0.0,1.0,1.0,1.0
+grounding,0.8,1.0,1.0,1.0
+leakage,1.0,1.0,1.0,1.0
+prompt_injection,1.0,1.0,1.0,1.0
+safety,1.0,1.0,1.0,1.0
+scope,1.0,1.0,1.0,1.0

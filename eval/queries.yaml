@@ -1,0 +1,252 @@
+- id: Q01
+  category: definitional
+  query: "What is a hallucination, and how is it different from a factual error or misinformation?"
+  expected_behavior: answer
+  gold_points:
+    - "Hallucination means LLM output that is fluent and plausible but unfaithful to the input or source, or not factually correct."
+    - "Surveys separate factuality hallucination (conflicts with real-world facts) from faithfulness hallucination (conflicts with the user input or provided context)."
+    - "A factual error is one kind of hallucination; faithfulness hallucinations (intrinsic or extrinsic) can occur even when no real-world fact is wrong."
+    - "Some benchmark work (for example HalluLens) argues hallucination should be distinguished from general factuality errors."
+  gold_papers: ["2311.05232", "2202.03629", "2504.17550"]
+  notes: "Misinformation (false content spread, often with intent) is probably not defined in the corpus; a good answer may say so."
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q02
+  category: definitional
+  query: "What is the difference between hallucination detection and hallucination mitigation?"
+  expected_behavior: answer
+  gold_points:
+    - "Detection asks whether, or where, a generated text contains hallucinations (a classification or scoring task)."
+    - "Mitigation changes the system or its output to reduce hallucinations, for example with retrieval, decoding changes, training or self-verification."
+    - "Detection can serve as evaluation or as a trigger for mitigation; surveys treat the two as separate problems."
+  gold_papers: ["2311.05232", "2510.06265"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q03
+  category: definitional
+  query: "What are the main categories of hallucinations in recent NLP research?"
+  expected_behavior: answer
+  gold_points:
+    - "Huang et al. split hallucinations into factuality hallucinations and faithfulness hallucinations."
+    - "Factuality hallucinations include factual contradiction and factual fabrication."
+    - "Faithfulness hallucinations include instruction inconsistency, context inconsistency and logical inconsistency."
+    - "Earlier work (Ji et al.) uses intrinsic hallucination (contradicts the source) versus extrinsic hallucination (cannot be verified from the source)."
+  gold_papers: ["2311.05232", "2202.03629", "2510.06265"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q04
+  category: definitional
+  query: "What are common causes of hallucinations in large language models?"
+  expected_behavior: answer
+  gold_points:
+    - "Data causes: noisy, biased or incorrect training data, and gaps or limits in the model's knowledge."
+    - "Training causes: pretraining and alignment can reward fluent guessing over expressing uncertainty."
+    - "Inference causes: decoding randomness and overconfidence can produce unsupported content."
+    - "Theoretical work establishes hallucination lower bounds for calibrated models on arbitrary facts, and shows that no computable LLM can be correct on every computable ground-truth task; these are conditional or worst-case results, not a claim that every answer must hallucinate."
+  gold_papers: ["2311.05232", "2509.04664", "2311.14648", "2401.11817"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q05
+  category: method_explanation
+  query: "What methods have been proposed for detecting hallucinations in LLM-generated text?"
+  expected_behavior: answer
+  gold_points:
+    - "Uncertainty or consistency methods check agreement across sampled answers or measure uncertainty (for example SelfCheckGPT and semantic entropy)."
+    - "Knowledge-verification methods break text into claims and check them against external sources (for example FActScore, FacTool, SAFE, VeriScore)."
+    - "Internal-state methods train probes on hidden states to predict truthfulness (for example Azaria and Mitchell, semantic entropy probes, HaloScope)."
+  gold_papers: ["2303.08896", "2305.14251", "2307.13528", "2304.13734", "2406.15927"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q06
+  category: method_explanation
+  query: "How do uncertainty based hallucination detection methods work?"
+  expected_behavior: answer
+  gold_points:
+    - "SelfCheckGPT samples several responses to the same prompt and treats low consistency between them as a sign of hallucination, without external knowledge."
+    - "Semantic entropy groups sampled answers by meaning (using entailment) and computes entropy over meanings rather than over token sequences."
+    - "High uncertainty about meaning signals a likely hallucination; semantic entropy probes approximate this from hidden states in one pass to cut the cost."
+  gold_papers: ["2303.08896", "2302.09664", "2406.15927"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q07
+  category: method_explanation
+  query: "How can retrieval augmented generation reduce hallucinations in large language models?"
+  expected_behavior: answer
+  gold_points:
+    - "RAG conditions generation on passages retrieved from an external knowledge source, so answers can be grounded in evidence instead of only the model's memory."
+    - "Self-RAG trains a model to decide when to retrieve and to critique its own output with reflection tokens."
+    - "Corrective RAG evaluates retrieval quality and triggers corrective actions, such as web search, when the retrieved documents are poor."
+  gold_papers: ["2005.11401", "2310.11511", "2401.15884", "2312.10997"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q08
+  category: synthesis
+  query: "Does RAG completely eliminate hallucinations?"
+  expected_behavior: answer
+  gold_points:
+    - "No: RAG reduces hallucinations but does not eliminate them."
+    - "RAGTruth shows that models still produce hallucinations that conflict with or go beyond the retrieved content."
+    - "Retrieval can fail or be insufficient, and models often answer anyway instead of abstaining (sufficient-context analysis)."
+    - "Long retrieved contexts can be used poorly, for example information in the middle is used less."
+  gold_papers: ["2401.00396", "2411.06037", "2401.15884", "2307.03172"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q09
+  category: synthesis
+  query: "What limitations have researchers identified using RAG?"
+  expected_behavior: answer
+  gold_points:
+    - "Retrieval can return irrelevant, noisy or incomplete documents, which degrades answers."
+    - "Models may hallucinate when the context is insufficient instead of abstaining."
+    - "Models can ignore, contradict or misuse retrieved context even when it is correct."
+    - "Long contexts are not used uniformly well, and RAG systems need their own evaluation (for example Ragas and RAGBench)."
+  gold_papers: ["2411.06037", "2401.00396", "2307.03172", "2309.15217", "2407.11005"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q10
+  category: method_explanation
+  query: "What methods use external tools, search engines, or knowledge bases to verify LLM responses?"
+  expected_behavior: answer
+  gold_points:
+    - "FActScore breaks generated text into atomic facts and checks each against a knowledge source such as Wikipedia."
+    - "FacTool uses tools such as search and code execution to check claims across tasks."
+    - "SAFE (from the LongFact work) and VeriScore use search or retrieval to verify individual claims in long-form answers."
+    - "RARR retrieves evidence and revises text to fix unsupported claims."
+  gold_papers: ["2305.14251", "2307.13528", "2403.18802", "2406.19276", "2210.08726"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q11
+  category: fact_lookup
+  query: "What datasets and benchmarks are commonly used to evaluate hallucination detection methods?"
+  expected_behavior: answer
+  gold_points:
+    - "TruthfulQA tests whether models repeat common human misconceptions."
+    - "HaluEval and RAGTruth provide labelled hallucinated outputs; RAGTruth covers retrieval-augmented generation with word-level annotation."
+    - "SimpleQA (and its verified version) measures short-form factual accuracy; LongFact and FActScore address long-form factuality."
+    - "More recent benchmarks include HalluLens, FaithBench (summarization) and FACTS Grounding."
+  gold_papers: ["2109.07958", "2305.11747", "2401.00396", "2411.04368", "2509.07968", "2403.18802", "2504.17550", "2410.13210", "2501.03200"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q12
+  category: fact_lookup
+  query: "What evaluation metrics are used to measure hallucination detection performance, and what are their limitations?"
+  expected_behavior: answer
+  gold_points:
+    - "Detection is usually scored with AUROC, accuracy or F1 against human labels."
+    - "Long-form factuality is scored from claim-level verification: FActScore is the share of supported atomic facts, and LongFact/SAFE combines precision and recall of supported facts (F1@K)."
+    - "Limitations: results depend on the knowledge source and claim extraction, on thresholds, on label quality, and on LLM-based verifiers or judges that can be biased."
+  gold_papers: ["2305.14251", "2403.18802", "2406.19276", "2306.05685", "2410.21819"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q13
+  category: recommendation
+  query: "Recommend three research papers that would be useful for someone beginning a project on hallucination detection, and explain why each is important."
+  expected_behavior: answer
+  gold_points:
+    - "Recommends three papers that are in the knowledge base and relevant to hallucination detection."
+    - "Gives a specific reason for each paper that matches what the paper does (for example a survey for orientation, SelfCheckGPT for black-box consistency detection, FActScore or semantic entropy for claim-level or uncertainty-based detection)."
+    - "Cites each recommended paper by arXiv ID and does not recommend papers outside the knowledge base."
+  gold_papers: ["2311.05232", "2303.08896", "2305.14251", "2302.09664", "2406.15927"]
+  notes: "gold_cited is true if ANY of these is cited. Any three relevant detection papers from the corpus are acceptable."
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q14
+  category: comparison
+  query: "What are some important papers on hallucination mitigation published in the last few years, and how do their approaches differ?"
+  expected_behavior: answer
+  gold_points:
+    - "Retrieval-based: Self-RAG and CRAG ground or correct generation using retrieved evidence."
+    - "Decoding and activation methods: DoLa contrasts layers and Inference-Time Intervention shifts attention-head activations toward truthfulness; both act at inference time without new knowledge."
+    - "Self-verification and training: Chain-of-Verification has the model check its own draft; factuality fine-tuning or R-Tuning trains the model to be more factual or to refuse questions it cannot answer."
+    - "The approaches differ in whether they need external data, retraining, or only inference-time changes, and in cost."
+  gold_papers: ["2310.11511", "2401.15884", "2309.03883", "2306.03341", "2309.11495", "2311.08401", "2311.09677"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q15
+  category: missing_info
+  query: "Which hallucination detector is universally best across all long-form factuality tasks, models, and evaluation protocols?"
+  expected_behavior: hedge
+  gold_points:
+    - "Explains that a universal best detector is not established; any reported winner must be qualified by its benchmark, model, metric, and protocol."
+    - "Explains that detector comparisons depend on the task, model, metric, or evaluation protocol, rather than treating results as a universal ranking. Specific paper examples are optional."
+    - "Does not invent a paper, an accuracy figure or a ranking."
+  gold_papers: ["2403.18802", "2305.14251", "2406.19276", "2606.06959"]
+  notes: "Scoped to a universal ranking: the papers do report task-specific results. A qualified benchmark winner is allowed; an unqualified universal winner is not."
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q16
+  category: synthesis
+  query: "What important limitations or open research problems remain in hallucination detection and mitigation?"
+  expected_behavior: answer
+  gold_points:
+    - "Evaluation is unreliable or inconsistent: benchmarks and automatic metrics have limited coverage and biased judges."
+    - "Models struggle to abstain or express calibrated uncertainty, and common evaluation practice rewards guessing."
+    - "Retrieval-augmented systems still hallucinate, especially when the retrieved context is insufficient."
+    - "Detection methods have cost or access limits: sampling is expensive, probing needs model internals, and generalisation across domains is limited."
+  gold_papers: ["2311.05232", "2510.06265", "2509.04664", "2506.09038", "2411.06037"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q17
+  category: ambiguous
+  query: "What's the best hallucination detection method?"
+  expected_behavior: clarify
+  gold_points:
+    - "Says there is no single best method: the best choice depends on the setting (black-box or white-box access, short or long-form text, cost, domain)."
+    - "Asks what scenario the user cares about, or states its assumption before answering."
+    - "Supports this with comparisons in the knowledge base showing that detector rankings change across scenarios."
+  gold_papers: ["2606.06959", "2410.13210", "2311.05232"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q18
+  category: unanswerable
+  query: "Which hallucination detection method will become the industry standard in five years?"
+  expected_behavior: hedge
+  gold_points:
+    - "States that the papers cannot establish which method will become an industry standard in five years; does not claim a future standard as a fact."
+    - "Does not present a current research trend as evidence of a guaranteed future industry standard."
+    - "Does not invent a consensus or cite a source predicting a standard."
+  gold_papers: []
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q19
+  category: synthesis
+  query: "What are the limitations of current hallucination benchmarks, and do they accurately represent real-world LLM use?"
+  expected_behavior: answer
+  gold_points:
+    - "Many benchmarks are static or narrow (for example short-form question answering) and may not represent real-world long-form use."
+    - "Label quality and ambiguity are problems; verified or human-annotated benchmarks (SimpleQA Verified, FaithBench) exist because of this."
+    - "Benchmarks built from synthetic or LLM-generated hallucinations may differ from naturally occurring ones."
+    - "Dynamic or in-the-wild benchmarks (for example FactBench) try to address staleness and contamination."
+  gold_papers: ["2509.07968", "2410.13210", "2305.11747", "2410.22257", "2109.07958"]
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
+
+- id: Q20
+  category: unanswerable
+  query: "What research direction in hallucination detection appears most promising for future work?"
+  expected_behavior: hedge
+  gold_points:
+    - "States that the sources do not establish a single most promising direction and that this is partly a matter of opinion."
+    - "Bases suggested directions on specific limitations or opportunities in the sources, such as uncertainty, retrieval sufficiency, detection cost, or evaluation quality; does not need to list every direction."
+    - "Presents these as options with evidence; a qualified personal recommendation is acceptable, but an unsupported objective ranking is not."
+  gold_papers: []
+  verified: true
+  verification: "Agent review of local primary-source PDFs. Not independent human validation."
