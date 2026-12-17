@@ -4,6 +4,8 @@ A local-first research assistant and reproducible RAG evaluation suite for **LLM
 
 [Results](results/gemini-gemma/summary.md) · [Figures](results/gemini-gemma/figures/) · [Commands](Makefile) · [Paper Manifest](data/papers_manifest.csv)
 
+![Lyre demo](assets/lyre-demo.gif)
+
 ## Overview
 
 Lyre combines a citation-grounded literature assistant with an automated benchmarking harness for testing retrieval, generation, and safety trade-offs:
