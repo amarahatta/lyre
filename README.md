@@ -1,6 +1,6 @@
 # Lyre
 
-A local-first research assistant and reproducible RAG evaluation suite for **LLM hallucination detection and mitigation**, grounded in 45 arXiv papers.
+A research assistant and reproducible RAG evaluation suite for **LLM hallucination detection and mitigation**, grounded in 45 arXiv papers.
 
 [Results](results/gemini-gemma/summary.md) · [Figures](results/gemini-gemma/figures/) · [Commands](Makefile) · [Paper Manifest](data/papers_manifest.csv)
 
@@ -71,7 +71,7 @@ make cli-help         # List all CLI subcommands (or ARGS="ask --help")
 
 ## Architecture
 
-![Lyre pipeline: building the paper indexes, retrieving passages, generating an answer, and checking citations](data/diagrams/pipeline_flow.png)
+![Lyre pipeline: building the paper indexes, retrieving passages, generating an answer, and checking citations](assets/pipeline_flow.md)
 
 - **Corpus & Ingestion:** 45 arXiv papers ([manifest](data/papers_manifest.csv)), extracted with PyMuPDF and split into 300-word chunks (50-word overlap).
 - **Hybrid Retrieval:** Local `BAAI/bge-small-en-v1.5` dense embeddings in Chroma combined with BM25 via reciprocal rank fusion (CPU-only).
@@ -81,7 +81,7 @@ make cli-help         # List all CLI subcommands (or ARGS="ask --help")
 <details>
 <summary>Full system architecture diagram</summary>
 
-![Lyre system architecture connecting the interface, paper ingestion, retrieval, generation, and evaluation components](data/diagrams/system_architecture.png)
+![Lyre system architecture connecting the interface, paper ingestion, retrieval, generation, and evaluation components](assets/system_architecture.md)
 
 </details>
 
